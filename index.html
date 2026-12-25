@@ -1413,5 +1413,94 @@ setInterval(function() {
   mockTab((mockCurrent + 1) % 3);
 }, 4000);
 </script>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     ADORNOS DE NAVIDAD — bloque agregado, nada del resto de la página se tocó.
+     Para sacarlos: borrar desde este comentario hasta el cierre de abajo.
+     Se apagan solos el 7 de enero (ver NV_DESDE / NV_HASTA más abajo).
+     ══════════════════════════════════════════════════════════════════════════ -->
+<style>
+  .nv-gorro{position:absolute;pointer-events:none;z-index:2;transform:rotate(-14deg);}
+  .nav-logo{position:relative;}
+  .nv-guirnalda{position:absolute;left:0;right:0;bottom:0;height:0;
+                display:flex;justify-content:space-between;padding:0 3%;
+                pointer-events:none;z-index:1;}
+  .nv-luz{position:relative;width:6px;height:6px;border-radius:50%;flex:0 0 auto;
+          animation:nv-brillo 3.2s ease-in-out infinite;}
+  .nv-luz::before{content:"";position:absolute;left:2px;top:-5px;width:2px;height:5px;
+                  background:rgba(255,255,255,0.22);border-radius:1px;}
+  @keyframes nv-brillo{0%,100%{opacity:.4;}50%{opacity:1;}}
+  .nv-saludo{text-align:center;font-size:13px;color:rgba(255,255,255,0.45);
+             padding-top:22px;margin-top:22px;border-top:1px solid rgba(255,255,255,0.06);}
+  .nv-saludo b{color:#3DAA8A;font-weight:600;}
+  @media (max-width:640px){
+    .nv-luz:nth-child(3n){display:none;}
+    .nv-gorro{transform:rotate(-14deg) scale(.88);}
+  }
+  @media (prefers-reduced-motion:reduce){ .nv-luz{animation:none;opacity:.8;} }
+</style>
+<script>
+(function(){
+  // Ventana en la que se ven los adornos. Fuera de estas fechas no se dibuja nada.
+  const NV_DESDE = "12-01";   // 1.º de diciembre
+  const NV_HASTA = "01-06";   // 6 de enero (Reyes)
+  const hoy = new Date();
+  const mmdd = String(hoy.getMonth()+1).padStart(2,"0")+"-"+String(hoy.getDate()).padStart(2,"0");
+  const enTemporada = (mmdd >= NV_DESDE) || (mmdd <= NV_HASTA);
+  if (!enTemporada) return;
+
+  const COLORES = ["#3DAA8A","#E9B949","#D96A62","#8FD3C0"];
+
+  function arrancar(){
+    // ── Gorro sobre la punta verde de la V ──
+    const logo = document.querySelector(".nav-logo");
+    const img  = logo && logo.querySelector("img");
+    if (logo && img){
+      const g = document.createElement("span");
+      g.className = "nv-gorro";
+      g.style.width = "19px"; g.style.height = "17px";
+      g.style.left = "17px";  g.style.top = "-5px";
+      g.innerHTML =
+        '<svg viewBox="0 0 24 21" width="19" height="17" aria-hidden="true">' +
+          '<path d="M3 15.5C3 8 7.5 2.5 13.5 2.5c3.6 0 6 1.6 7 3.4-3.6 1-7.5 4-9.2 9.6z" fill="#D64B46"/>' +
+          '<path d="M13.5 2.5c3.6 0 6 1.6 7 3.4-2 .55-4.1 1.75-5.9 3.6C15.6 6.6 15 4.2 13.5 2.5z" fill="#B93C38"/>' +
+          '<rect x="1" y="14.5" width="13" height="5.5" rx="2.75" fill="#F2F6F9"/>' +
+          '<circle cx="21.2" cy="5.6" r="2.8" fill="#F2F6F9"/>' +
+        '</svg>';
+      logo.appendChild(g);
+    }
+
+    // ── Guirnalda colgando del borde del nav ──
+    const nav = document.getElementById("nav");
+    if (nav){
+      const gui = document.createElement("div");
+      gui.className = "nv-guirnalda";
+      for (let i = 0; i < 28; i++){
+        const luz = document.createElement("span");
+        luz.className = "nv-luz";
+        const c = COLORES[i % COLORES.length];
+        luz.style.background = c;
+        luz.style.boxShadow = "0 0 7px " + c;
+        luz.style.animationDelay = (i * 0.18).toFixed(2) + "s";
+        gui.appendChild(luz);
+      }
+      nav.appendChild(gui);
+    }
+
+    // ── Saludo al pie ──
+    const pie = document.querySelector("footer > div");
+    if (pie){
+      const s = document.createElement("div");
+      s.className = "nv-saludo";
+      s.innerHTML = "\u{1F384} Felices fiestas. Gracias por facturar con <b>VenciApp</b> este a\u00F1o.";
+      pie.appendChild(s);
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar);
+  else arrancar();
+})();
+</script>
+<!-- ═══ FIN DE LOS ADORNOS DE NAVIDAD ═══ -->
 </body>
 </html>
