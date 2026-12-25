@@ -1443,7 +1443,7 @@ setInterval(function() {
 (function(){
   // Ventana en la que se ven los adornos. Fuera de estas fechas no se dibuja nada.
   const NV_DESDE = "12-01";   // 1.º de diciembre
-  const NV_HASTA = "01-06";   // 6 de enero (Reyes)
+  const NV_HASTA = "01-08";   // 8 de enero: último día con adornos
   const hoy = new Date();
   const mmdd = String(hoy.getMonth()+1).padStart(2,"0")+"-"+String(hoy.getDate()).padStart(2,"0");
   const enTemporada = (mmdd >= NV_DESDE) || (mmdd <= NV_HASTA);
